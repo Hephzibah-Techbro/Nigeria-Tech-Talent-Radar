@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: fct_job_skill_demand
+    description: "Measures the number of job listings associated with each skill."
+    columns:
+      - name: skill_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: skill_name
+        data_tests:
+          - not_null
+
+      - name: job_count
+        data_tests:
+          - not_null
+
+  - name: fct_curriculum_skill_coverage
+    description: "Measures how many curricula and training programmes cover each skill."
+    columns:
+      - name: skill_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: skill_name
+        data_tests:
+          - not_null
+
+      - name: curriculum_count
+        data_tests:
+          - not_null
+
+      - name: programme_count
+        data_tests:
+          - not_null
+
+  - name: mart_skill_demand_vs_training
+    description: "Compares job-market skill demand with training curriculum coverage."
+    columns:
+      - name: skill_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: skill_name
+        data_tests:
+          - not_null
+
+      - name: job_count
+        data_tests:
+          - not_null
+
+      - name: curriculum_count
+        data_tests:
+          - not_null
+
+      - name: programme_count
+        data_tests:
+          - not_null
